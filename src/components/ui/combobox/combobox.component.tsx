@@ -57,7 +57,7 @@ export function Combobox({
 					value={combobox.query}
 					onChange={(event) => combobox.onInputChange(event.target.value)}
 					onKeyDown={combobox.onKeyDown}
-					onFocus={combobox.open}
+					onClick={combobox.open}
 					onBlur={combobox.close}
 					className={inputControlStyles()}
 				/>
