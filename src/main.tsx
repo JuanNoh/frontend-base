@@ -8,10 +8,12 @@ import { PendingPage } from './features/system/pending.page';
 import { queryClient } from './lib/query-client';
 import { initAppearance } from './lib/appearance';
 import { pageTransitionTypes } from './lib/page-transition';
+import { recoverFromStaleBuilds } from './lib/stale-build';
 import { routeTree } from './routeTree.gen';
 import './index.css';
 
 initAppearance();
+recoverFromStaleBuilds();
 
 const router = createRouter({
 	routeTree,

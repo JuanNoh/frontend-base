@@ -1,3 +1,4 @@
+import { isStaleBuildError } from '@/lib/stale-build';
 import type { ErrorCopy } from './system.types';
 
 function readStatus(error: unknown) {
@@ -8,13 +9,20 @@ function readStatus(error: unknown) {
 }
 
 function isOffline(error: unknown) {
+	if (isStaleBuildError(error)) return false;
 	return (
 		!navigator.onLine ||
 		(error instanceof TypeError && /fetch|network/i.test(error.message))
 	);
 }
 
-function copyFor(status: number | undefined, offline: boolean) {
+function copyFor(status: number | undefined, offline: boolean, stale: boolean) {
+	if (stale) {
+		return {
+			title: 'Hay una versión nueva',
+			text: 'Actualizamos la aplicación mientras tenías la página abierta. Recárgala para seguir.',
+		};
+	}
 	if (offline) {
 		return {
 			title: 'Sin conexión',
@@ -55,7 +63,7 @@ export function describeError(error: unknown, path: string): ErrorCopy {
 	}
 
 	return {
-		...copyFor(status, isOffline(error)),
+		...copyFor(status, isOffline(error), isStaleBuildError(error)),
 		code: status ? `Error ${status}` : undefined,
 		details: lines.join('\n'),
 	};
